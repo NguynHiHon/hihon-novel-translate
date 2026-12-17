@@ -61,6 +61,10 @@ export function buildBookmarkletCode(appOrigin: string): string {
     `setTimeout(function(){window.removeEventListener("message",onM);},15000);`,
     `}catch(e){alert("HiHon Bookmarklet lỗi: "+(e&&e.message?e.message:e));}`,
     `})(${origin});`,
-  ].join("");
-  return "javascript:" + body;
+  ];
+  const raw = body.join("");
+  // Escape all non-ASCII characters as \uXXXX and percent-encode the URI so iOS Safari
+  // never rejects the bookmarklet with "JavaScript cannot be used in this way".
+  const ascii = raw.replace(/[^\x20-\x7E]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
+  return "javascript:" + encodeURIComponent(ascii);
 }

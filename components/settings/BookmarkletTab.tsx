@@ -228,9 +228,14 @@ export function BookmarkletTab() {
           <div className="space-y-2">
             <p className="font-medium">Bước 2 — Cách dùng khi đang đọc chương truyện:</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-muted-foreground">
-              <li>Mở chương truyện trên Chrome / Safari và chờ trang tải xong chữ.</li>
-              <li>Chạm vào <b>thanh địa chỉ trên cùng</b>, gõ chữ <b>hihon</b> (không bấm Enter/Đi).</li>
-              <li>Chạm vào dòng gợi ý có biểu tượng ngôi sao <b>★ Gửi sang HiHon</b> (<code>javascript:...</code>).</li>
+              <li>Mở chương truyện trên Chrome / Safari và chờ trang tải xong chữ (không bấm ở trang tab trống).</li>
+              <li>
+                Kích hoạt Bookmarklet:
+                <ul className="mt-1 list-disc pl-5 text-xs">
+                  <li><b>Safari iPhone:</b> Bấm biểu tượng <b>cuốn sách 📖 (Dấu trang)</b> ở thanh dưới cùng → chạm thẳng vào mục <b>hihon</b>.</li>
+                  <li><b>Chrome Android:</b> Chạm vào thanh địa chỉ trên cùng, gõ <b>hihon</b> (không bấm Enter) → chạm dòng gợi ý ngôi sao <b>★ hihon</b> (<code>javascript:...</code>).</li>
+                </ul>
+              </li>
               <li>Trang nhận chương của HiHon tự bật lên với đầy đủ nội dung → bấm <b>Lưu &amp; Mở đọc để dịch</b>.</li>
             </ol>
           </div>
