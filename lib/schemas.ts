@@ -69,7 +69,14 @@ const looseUrl = z.preprocess((v) => (typeof v === "string" && v.trim() && !/^ht
 
 export const chapterCreateSchema = z.union([
   z.object({ url: looseUrl, number: z.number().int().min(0).optional(), site: z.enum(SOURCE_SITE_IDS).optional() }),
-  z.object({ title: z.string().trim().min(1).max(300), text: z.string().min(1).max(500_000), number: z.number().int().min(0).optional() }),
+  z.object({
+    title: z.string().trim().min(1).max(300),
+    text: z.string().min(1).max(500_000),
+    number: z.number().int().min(0).optional(),
+    sourceUrl: looseUrl.optional(),
+    nextUrl: looseUrl.optional(),
+    prevUrl: looseUrl.optional(),
+  }),
 ]);
 
 export const translationSaveSchema = z.object({

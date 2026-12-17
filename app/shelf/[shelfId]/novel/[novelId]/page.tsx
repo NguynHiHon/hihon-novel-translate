@@ -70,6 +70,13 @@ function AddChapter({ shelfId, novelId, open, onClose, lastNextUrl, defaultSite 
         </>}
         <div><Label htmlFor="number">Số chương (để trống = tiếp theo)</Label><Input id="number" name="number" type="number" min={0} /></div>
         <ErrorText>{err}</ErrorText>
+        {mode === "url" && /403|cloudflare|chống bot/i.test(err) && (
+          <p className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-muted-foreground">
+            Trang này chặn IP máy chủ Vercel. Bạn có thể dùng{" "}
+            <Link href="/settings?tab=bookmarklet" onClick={onClose} className="font-medium text-primary underline">Bookmarklet lấy chương 1 chạm</Link>{" "}
+            từ trình duyệt thay cho dán tay.
+          </p>
+        )}
         <Button type="submit" className="w-full" disabled={busy}>{busy ? <><Spinner />Đang tải…</> : "Thêm"}</Button>
       </form>
     </Sheet>

@@ -40,3 +40,82 @@ body { -webkit-tap-highlight-color: transparent; }
 
 .streaming::after { content: "▍"; animation: blink 1s steps(2) infinite; opacity: .6; }
 @keyframes blink { to { visibility: hidden; } }
+
+/* Lightweight pure-CSS Bookmarklet tutorial animations (GPU-composited transform/opacity only). */
+.demo-pc-cursor { animation: demo-pc-cur 5.6s ease-in-out infinite; }
+.demo-pc-ripple { animation: demo-pc-rip 5.6s ease-out infinite; opacity: 0; }
+.demo-pc-page { animation: demo-pc-pg 5.6s ease-in-out infinite; }
+.demo-pc-result { animation: demo-pc-res 5.6s ease-in-out infinite; }
+
+@keyframes demo-pc-cur {
+  0%, 10% { transform: translate(220px, 130px) scale(1); opacity: 0; }
+  16% { opacity: 1; }
+  34% { transform: translate(110px, 37px) scale(1); opacity: 1; }
+  40% { transform: translate(110px, 37px) scale(0.84); opacity: 1; }
+  46% { transform: translate(110px, 37px) scale(1); opacity: 1; }
+  58%, 100% { transform: translate(140px, 115px) scale(1); opacity: 0; }
+}
+@keyframes demo-pc-rip {
+  0%, 38% { opacity: 0; transform: scale(0.95); }
+  42% { opacity: 0.9; transform: scale(1.06); }
+  52%, 100% { opacity: 0; transform: scale(1.18); }
+}
+@keyframes demo-pc-pg {
+  0%, 48% { opacity: 1; }
+  56%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes demo-pc-res {
+  0%, 48% { opacity: 0; transform: translateY(8px); }
+  58%, 90% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+.demo-mb-finger { animation: demo-mb-tap 6s ease-in-out infinite; }
+.demo-mb-url { animation: demo-mb-url 6s linear infinite; }
+.demo-mb-typed { animation: demo-mb-typ 6s linear infinite; }
+.demo-mb-suggest { animation: demo-mb-sug 6s ease-in-out infinite; }
+.demo-mb-page { animation: demo-mb-pg 6s ease-in-out infinite; }
+.demo-mb-result { animation: demo-mb-res 6s ease-in-out infinite; }
+
+@keyframes demo-mb-tap {
+  0%, 8% { transform: translate(110px, 140px) scale(1); opacity: 0; }
+  18% { transform: translate(96px, 12px) scale(1); opacity: 1; }
+  23% { transform: translate(96px, 12px) scale(0.75); opacity: 1; }
+  36% { transform: translate(96px, 66px) scale(1); opacity: 1; }
+  43% { transform: translate(96px, 66px) scale(0.75); opacity: 1; }
+  50%, 100% { transform: translate(96px, 66px) scale(1.15); opacity: 0; }
+}
+@keyframes demo-mb-url {
+  0%, 22% { display: inline; opacity: 1; }
+  23%, 92% { display: none; opacity: 0; }
+  100% { display: inline; opacity: 1; }
+}
+@keyframes demo-mb-typ {
+  0%, 22% { display: none; opacity: 0; }
+  23%, 92% { display: inline; opacity: 1; }
+  100% { display: none; opacity: 0; }
+}
+@keyframes demo-mb-sug {
+  0%, 24% { opacity: 0; transform: translateY(-6px); }
+  30%, 48% { opacity: 1; transform: translateY(0); }
+  54%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes demo-mb-pg {
+  0%, 50% { opacity: 1; }
+  58%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes demo-mb-res {
+  0%, 50% { opacity: 0; transform: translateY(8px); }
+  60%, 90% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+.demo-paused *, .demo-paused { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .demo-pc-cursor, .demo-pc-ripple, .demo-pc-page, .demo-pc-result,
+  .demo-mb-finger, .demo-mb-url, .demo-mb-typed, .demo-mb-suggest, .demo-mb-page, .demo-mb-result {
+    animation: none !important;
+  }
+}

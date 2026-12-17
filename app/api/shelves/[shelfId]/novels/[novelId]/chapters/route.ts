@@ -2,7 +2,7 @@ import { route, body, oid, ApiError } from "@/server/lib/http";
 import { shelfCtx } from "@/server/lib/shelf";
 import { chapterCreateSchema } from "@/lib/schemas";
 import { createChapter, getNovel, publicChapter, splitParagraphs } from "@/server/services/novels";
-import { fetchHtmlFromUrl, extractNovelContent } from "@/server/services/scraper";
+import { fetchHtmlFromUrl, extractNovelContent, decodeStorySeedlingText } from "@/server/services/scraper";
 import { siteLabel } from "@/lib/sources";
 import { UnsafeUrlError } from "@/server/lib/safeUrl";
 import { rateLimit } from "@/server/lib/rateLimit";
@@ -65,6 +65,17 @@ export const POST = route<P>(async (req, { shelfId, novelId }) => {
     if (Object.keys(set).length) await u.novels.updateOne({ _id: nid }, { $set: set });
     return { chapter: publicChapter(chapter), created };
   }
-  const { chapter, created } = await createChapter(u, nid, { number: input.number, title: input.title, paragraphs: splitParagraphs(input.text) });
+  const cleanParas = splitParagraphs(decodeStorySeedlingText(input.text)).filter((p) => {
+    const low = p.toLowerCase();
+    return !low.includes("story seedling") && !low.includes("storyseedling") && !low.includes("report it to us") && !/^cls[a-f0-9]+$/i.test(p);
+  });
+  const { chapter, created } = await createChapter(u, nid, {
+    number: input.number,
+    title: decodeStorySeedlingText(input.title),
+    paragraphs: cleanParas.length ? cleanParas : splitParagraphs(input.text),
+    sourceUrl: input.sourceUrl,
+    nextUrl: input.nextUrl,
+    prevUrl: input.prevUrl,
+  });
   return { chapter: publicChapter(chapter), created };
 });

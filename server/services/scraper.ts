@@ -16,7 +16,7 @@ const SITE_SELECTORS: Partial<Record<SourceSite, string[]>> = {
 };
 
 // Cipher decoding helper for sites with font/character offset encryption (e.g., StorySeedling)
-function decodeStorySeedlingText(text: string): string {
+export function decodeStorySeedlingText(text: string): string {
   let result = "";
   for (let i = 0; i < text.length; i++) {
     const cp = text.codePointAt(i) || 0;

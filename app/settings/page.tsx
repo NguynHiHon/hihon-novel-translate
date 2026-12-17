@@ -11,6 +11,7 @@ import { identifyKey, suggestModels, PROVIDER_LABELS, type Provider } from "@/li
 import { currentPushEndpoint, pushSupported, subscribePush } from "@/lib/push";
 import { Badge, Button, Card, Empty, ErrorText, Input, Label, Select, Spinner, Tabs } from "@/components/ui";
 import { timeAgo } from "@/lib/utils";
+import { BookmarkletTab } from "@/components/settings/BookmarkletTab";
 
 interface Key {
   id: string; provider: Provider; label: string; keyLast4: string; status: string; priority: number; cooldownUntil: string | null;
@@ -216,13 +217,14 @@ function DevicesTab() {
 
 function SettingsInner() {
   const sp = useSearchParams(); const router = useRouter();
-  const tab = (sp.get("tab") as "keys" | "shelves" | "devices") || "keys";
+  const tab = (sp.get("tab") as "keys" | "shelves" | "devices" | "bookmarklet") || "keys";
   return (
     <AppShell>
       <PageHeader title="Cài đặt" />
-      <Tabs value={tab} onChange={(t) => router.replace(`/settings?tab=${t}`)} className="mb-4" items={[{ value: "keys", label: "API key" }, { value: "shelves", label: "Tủ sách" }, { value: "devices", label: "Thiết bị & thông báo" }]} />
+      <Tabs value={tab} onChange={(t) => router.replace(`/settings?tab=${t}`)} className="mb-4" items={[{ value: "keys", label: "API key" }, { value: "shelves", label: "Tủ sách" }, { value: "bookmarklet", label: "Bookmarklet" }, { value: "devices", label: "Thiết bị & thông báo" }]} />
       {tab === "keys" && <KeysTab />}
       {tab === "shelves" && <ShelvesTab />}
+      {tab === "bookmarklet" && <BookmarkletTab />}
       {tab === "devices" && <DevicesTab />}
     </AppShell>
   );

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Activity, ChevronRight, KeyRound, Library, LogOut, MonitorSmartphone, Shield, Type } from "lucide-react";
+import { Activity, Bookmark, ChevronRight, KeyRound, Library, LogOut, MonitorSmartphone, Shield, Type } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { api } from "@/lib/api";
 import { useMe } from "@/hooks/queries";
@@ -20,6 +20,7 @@ export default function MePage() {
   const items = [
     { href: "/settings?tab=keys", icon: KeyRound, label: "API key AI", sub: "Thêm key, chọn model chính và dự phòng" },
     { href: "/settings?tab=shelves", icon: Library, label: "Tủ sách", sub: "Kết nối MongoDB của từng tủ sách" },
+    { href: "/settings?tab=bookmarklet", icon: Bookmark, label: "Lấy truyện 1 chạm (Bookmarklet)", sub: "Hướng dẫn PC & điện thoại cho trang bật Cloudflare" },
     { href: "/logs", icon: Activity, label: "Nhật ký AI", sub: "Lượt gọi, lỗi, token, tốc độ từng model" },
     { href: "/settings?tab=devices", icon: MonitorSmartphone, label: "Thiết bị & thông báo", sub: "Các máy đang đăng nhập (tối đa 3), bật thông báo" },
     ...(me?.role === "admin" ? [{ href: "/admin", icon: Shield, label: "Quản trị", sub: "Duyệt tài khoản, nhật ký hệ thống" }] : []),
