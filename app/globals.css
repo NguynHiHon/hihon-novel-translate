@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-danger: #dc2626;
+  --font-serif: "Literata", "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --bg: #fafaf9; --fg: #1c1917; --muted: #f0efed; --muted-fg: #6b6560; --card: #ffffff; --border: #e5e2de;
+  --primary: #b45309; --primary-fg: #ffffff;
+}
+.dark {
+  --bg: #121212; --fg: #e7e5e4; --muted: #1f1f1f; --muted-fg: #a19d98; --card: #1a1a1a; --border: #2e2e2e;
+  --primary: #f59e0b; --primary-fg: #1c1917;
+}
+.sepia {
+  --bg: #f4ecd8; --fg: #3b2f20; --muted: #ebe0c6; --muted-fg: #7a6a52; --card: #f9f3e3; --border: #dccfb0;
+  --primary: #9a5b13; --primary-fg: #fff;
+}
+
+html, body { background: var(--bg); color: var(--fg); }
+body { -webkit-tap-highlight-color: transparent; }
+
+/* Off-screen paragraphs skip layout/paint: big chapters stay smooth. */
+.para { content-visibility: auto; contain-intrinsic-size: auto 4lh; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+.streaming::after { content: "▍"; animation: blink 1s steps(2) infinite; opacity: .6; }
+@keyframes blink { to { visibility: hidden; } }
